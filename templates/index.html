@@ -1,0 +1,46 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JARVIS — JJCET Campus Helper</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 780px; margin: 36px auto; padding: 0 16px; line-height: 1.5; }
+    .row { display: flex; gap: 10px; }
+    input[type="text"] { flex: 1; padding: 10px; font-size: 16px; }
+    button { padding: 10px 18px; font-size: 16px; cursor: pointer; }
+    .box { background: #f4f6f8; padding: 16px; border-radius: 8px; margin-top: 18px; white-space: pre-line; }
+    .faq-card { border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 14px; margin-top: 10px; }
+    .faq-card h4 { margin: 0 0 6px 0; }
+    .faq-card p { margin: 0; color: #333; }
+  </style>
+</head>
+<body>
+  <h1>JARVIS — JJCET Campus Helper</h1>
+
+  <form method="POST" class="row">
+    <input
+      type="text"
+      name="question"
+      value="{{ question }}"
+      placeholder="Ask JARVIS (e.g., library, hostel, cse, exam, menu)..."
+      required
+    />
+    <button type="submit">Ask JARVIS</button>
+  </form>
+
+  <div class="box">
+    <strong>JARVIS:</strong>
+    <p>{{ answer }}</p>
+  </div>
+
+  <h3>Approved FAQ Sections (from <code>data/faq.md</code>)</h3>
+  {% for item in faq_sections %}
+    <div class="faq-card">
+      <h4>{{ item.title }}</h4>
+      <p>{{ item.text }}</p>
+    </div>
+  {% endfor %}
+
+  <p style="margin-top: 20px;"><a href="/about">About this app</a></p>
+</body>
+</html>
