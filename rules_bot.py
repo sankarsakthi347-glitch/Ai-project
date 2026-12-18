@@ -1,4 +1,8 @@
 import re
+from pathlib import Path
+from faq_search import search_faq
+
+FAQ_PATH = Path(__file__).resolve().parent / "data" / "faq.md"
 
 TOPICS_MENU = [
     "about, location, admission, office, principal/hod",
@@ -19,7 +23,7 @@ def has_word(text, words):
 
 
 def get_jarvis_reply(raw_question):
-    """Return JARVIS response for a visitor/student question."""
+    """Return JARVIS response using approved FAQ first, then rules."""
     question = (raw_question or "").strip().lower()
 
     if not question:
@@ -30,6 +34,11 @@ def get_jarvis_reply(raw_question):
 
     if question in ("menu", "topics", "help"):
         return "Available topics:\n  - " + "\n  - ".join(TOPICS_MENU)
+
+    if FAQ_PATH.exists():
+        matched = search_faq(question, FAQ_PATH)
+        if matched:
+            return f"[{matched['title']}] {matched['text']}"
 
     if has_word(question, ["about", "jjcet", "college", "where", "location", "address", "directions"]):
         return (
